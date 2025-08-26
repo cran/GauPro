@@ -1,7 +1,7 @@
 Package: GauPro
 Type: Package
 Title: Gaussian Process Fitting
-Version: 0.2.15
+Version: 0.2.16
 Authors@R: person(given = "Collin",
                   family = "Erickson",
                   role = c("aut", "cre"),
@@ -20,13 +20,13 @@ Imports: ggplot2, Rcpp, R6, lbfgs
 RoxygenNote: 7.3.2
 Depends: mixopt (> 0.1.0), numDeriv, rmarkdown, tidyr
 Suggests: ContourFunctions, dplyr, ggrepel, gridExtra, knitr, lhs,
-        MASS, microbenchmark, rlang, splitfngr, testthat
+        MASS, microbenchmark, rlang, splitfngr, testthat, testthatmulti
 VignetteBuilder: knitr
 URL: https://github.com/CollinErickson/GauPro
 BugReports: https://github.com/CollinErickson/GauPro/issues
 Encoding: UTF-8
 NeedsCompilation: yes
-Packaged: 2025-04-08 02:00:26 UTC; colli
+Packaged: 2025-08-26 00:53:16 UTC; colli
 Author: Collin Erickson [aut, cre]
 Repository: CRAN
-Date/Publication: 2025-04-08 10:30:06 UTC
+Date/Publication: 2025-08-26 04:10:02 UTC
