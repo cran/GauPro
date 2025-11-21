@@ -1,6 +1,15 @@
+# GauPro 0.2.17
+
+Fixed a test that caused error on CRAN.
+
+Changed the class name of GauPro_base() from "GauPro"" to "GauPro_base" to avoid
+documentation error.
+
 # GauPro 0.2.16
 
 Fixed a test that caused error on CRAN.
+
+Accepted to CRAN on 8/26/25.
 
 # GauPro 0.2.15
 

@@ -12,7 +12,7 @@
 
 <meta name="author" content="Collin Erickson" />
 
-<meta name="date" content="2025-08-25" />
+<meta name="date" content="2025-11-20" />
 
 <title>Leave-one-out cross-validation and error correction</title>
 
@@ -341,7 +341,7 @@ code > span.er { color: #a61717; background-color: #e3d2d2; }
 <h1 class="title toc-ignore">Leave-one-out cross-validation and error
 correction</h1>
 <h4 class="author">Collin Erickson</h4>
-<h4 class="date">2025-08-25</h4>
+<h4 class="date">2025-11-20</h4>
 
 
 
@@ -380,9 +380,12 @@ multiplication.</p>
 <span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a>  microbenchmark<span class="sc">::</span><span class="fu">microbenchmark</span>(<span class="fu">solve</span>(m1, b1), m1 <span class="sc">%*%</span> b1)</span>
 <span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a>}</span></code></pre></div>
 <pre><code>## Unit: microseconds
-##           expr    min     lq     mean  median     uq    max neval
-##  solve(m1, b1) 1291.6 1592.1 1668.540 1680.75 1765.3 2308.0   100
-##      m1 %*% b1   36.0   42.9   48.637   46.60   51.2  156.7   100</code></pre>
+##           expr      min        lq       mean    median        uq       max
+##  solve(m1, b1) 1181.300 2259.0500 2304.31702 2273.5510 2293.4505 23340.201
+##      m1 %*% b1   32.601   53.8005   51.83108   55.2015   56.9015    78.902
+##  neval
+##    100
+##    100</code></pre>
 <div id="getting-the-inverse-of-a-submatrix" class="section level3">
 <h3>Getting the inverse of a submatrix</h3>
 <p>Suppose we have a matrix <span class="math inline">\(K\)</span> and
@@ -450,12 +453,12 @@ shortcut.</p>
 <span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>  microbenchmark<span class="sc">::</span><span class="fu">microbenchmark</span>(<span class="fu">solve</span>(A), E <span class="sc">+</span> E <span class="sc">%*%</span> b <span class="sc">%*%</span> g <span class="sc">/</span> (<span class="dv">1</span><span class="sc">-</span><span class="fu">sum</span>(g<span class="sc">*</span>b)))</span>
 <span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>}</span></code></pre></div>
 <pre><code>## Unit: microseconds
-##                                expr    min      lq     mean  median     uq
-##                            solve(A) 4065.4 4602.85 5005.612 4865.35 5205.5
-##  E + E %*% b %*% g/(1 - sum(g * b))  103.0  120.05  154.879  145.40  178.5
-##     max neval
-##  8111.8   100
-##   285.8   100</code></pre>
+##                                expr      min       lq     mean   median
+##                            solve(A) 3228.902 3810.151 5409.147 6423.951
+##  E + E %*% b %*% g/(1 - sum(g * b))   85.000  100.651  168.823  142.401
+##        uq     max neval
+##  6603.451 10137.0   100
+##   224.101   428.7   100</code></pre>
 <p>In terms of the covariance matrices already calculated, this is the
 following, where <span class="math inline">\(M_{-i}\)</span> is the
 matrix <span class="math inline">\(M\)</span> with the ith row and
