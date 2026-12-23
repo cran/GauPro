@@ -231,14 +231,11 @@ PowerExp <- R6::R6Class(
         alpha_dC_inds <- 1:length(alpha) + self$beta_est * length(beta)
         for (i in seq(1, n-1, 1)) {
           for (j in seq(i+1, n, 1)) {
-            r2 <- sum(theta * abs(X[i,]-X[j,])^alpha)
             if (length(alpha) == 1) {
-              if (r2 == 0) { # Avoid divide by zero error
-                dC_dparams[alpha_dC_inds, i,j] <- 0
-              } else {
-                dC_dparams[alpha_dC_inds, i,j] <- C_nonug[i,j] *
-                  sum((-theta*(abs(X[i,]-X[j,]))^alpha)*log(abs(X[i,]-X[j,])))
-              }
+              d_ij <- abs(X[i, ] - X[j, ])
+              nz <- d_ij > 0 # Avoid 0 * log(0) = NaN on shared coordinates
+              dC_dparams[alpha_dC_inds, i,j] <- C_nonug[i,j] *
+                sum(-theta[nz] * d_ij[nz]^alpha * log(d_ij[nz]))
               dC_dparams[alpha_dC_inds, j,i] <- dC_dparams[alpha_dC_inds, i,j]
             } else { # alpha for each dimension
               for (k in alpha_dim_inds) { #seq(1, length(alpha))) {
@@ -281,11 +278,11 @@ PowerExp <- R6::R6Class(
       nn <- nrow(XX)
       dC_dx <- array(NA, dim=c(nn, d, n))
       for (i in 1:nn) {
-        alphaj <- if (length(alpha)==1) alpha else alpha[j]
         for (k in 1:n) {
           r2 <- sum(theta * abs(XX[i,] - X[k,])^alpha)
           CC <- s2 * exp(-r2)
           for (j in 1:d) {
+            alphaj <- if (length(alpha)==1) alpha else alpha[j]
             dC_dx[i, j, k] <- CC * (-1) * theta[j] * alphaj *
               abs(XX[i, j]-X[k, j]) ^ (alphaj-1) * sign(XX[i, j]-X[k, j])
           }
@@ -302,13 +299,21 @@ PowerExp <- R6::R6Class(
     param_optim_start = function(jitter=F, y, beta_est=self$beta_est,
                                  alpha_est=self$alpha_est,
                                  s2_est=self$s2_est) {
-      if (beta_est) {vec <- c(self$beta)} else {vec <- c()}
-      if (alpha_est) {vec <- c(vec, self$alpha)} else {}
-      if (s2_est) {vec <- c(vec, self$logs2)} else {}
-      if (jitter && beta_est) {
-        # vec <- vec + c(self$beta_optim_jitter,  0)
-        vec[1:length(self$beta)] = vec[1:length(self$beta)] +
-          rnorm(length(self$beta), 0, 1)
+      vec <- numeric(0)
+      if (beta_est) {
+        vec <- c(vec, maybe_jitter(
+          self$beta, jitter, self$beta_lower, self$beta_upper
+        ))
+      }
+      if (alpha_est) {
+        vec <- c(vec, maybe_jitter(
+          self$alpha, jitter, self$alpha_lower, self$alpha_upper, sd = 0.2
+        ))
+      }
+      if (s2_est) {
+        vec <- c(vec, maybe_jitter(
+          self$logs2, jitter, self$logs2_lower, self$logs2_upper
+        ))
       }
       vec
     },
@@ -321,12 +326,22 @@ PowerExp <- R6::R6Class(
     param_optim_start0 = function(jitter=F, y, beta_est=self$beta_est,
                                   alpha_est=self$alpha_est,
                                   s2_est=self$s2_est) {
-      if (beta_est) {vec <- rep(0, self$beta_length)} else {vec <- c()}
-      if (alpha_est) {vec <- c(vec, 1)} else {}
-      if (s2_est) {vec <- c(vec, 0)} else {}
-      if (jitter && beta_est) {
-        vec[1:length(self$beta)] = vec[1:length(self$beta)] +
-          rnorm(length(self$beta), 0, 1)
+      vec <- numeric(0)
+      if (beta_est) {
+        vec <- c(vec, maybe_jitter(
+          rep(0, self$beta_length), jitter, self$beta_lower, self$beta_upper
+        ))
+      }
+      if (alpha_est) {
+        vec <- c(vec, maybe_jitter(
+          rep(1, length(self$alpha)), jitter,
+          self$alpha_lower, self$alpha_upper, sd = 0.2
+        ))
+      }
+      if (s2_est) {
+        vec <- c(vec, maybe_jitter(
+          0, jitter, self$logs2_lower, self$logs2_upper
+        ))
       }
       vec
     },
@@ -427,5 +442,13 @@ k_PowerExp <- function(alpha=1.95, beta, s2=1, D,
     s2_est=s2_est,
     useC=useC
   )
+}
+
+#' @importFrom stats rnorm
+maybe_jitter <- function(x, jitter, lower, upper, sd = 1) {
+  if (jitter) {
+    x <- x + rnorm(length(x), 0, sd)
+  }
+  pmin(pmax(x, lower), upper)
 }
 

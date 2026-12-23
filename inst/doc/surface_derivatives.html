@@ -12,7 +12,7 @@
 
 <meta name="author" content="Collin Erickson" />
 
-<meta name="date" content="2025-11-20" />
+<meta name="date" content="2026-12-21" />
 
 <title>Spatial derivatives of Gaussian process models</title>
 
@@ -49,7 +49,6 @@ ul.task-list{list-style: none;}
 div.csl-bib-body { }
 div.csl-entry {
 clear: both;
-margin-bottom: 0em;
 }
 .hanging div.csl-entry {
 margin-left:2em;
@@ -263,7 +262,7 @@ code > span.er { color: #a61717; background-color: #e3d2d2; }
 <h1 class="title toc-ignore">Spatial derivatives of Gaussian process
 models</h1>
 <h4 class="author">Collin Erickson</h4>
-<h4 class="date">2025-11-20</h4>
+<h4 class="date">2026-12-21</h4>
 
 
 
@@ -504,8 +503,8 @@ these variances and expectations, so this is a closed form equation.</p>
 <h3>Full distribution of gradient norm squared</h3>
 <p>In this section we will derive the full distribution of <span class="math inline">\(||g(x)||^2\)</span> following the fantastic answer
 from <a href="https://math.stackexchange.com/questions/442472/sum-of-squares-of-dependent-gaussian-random-variables">this
-Math Stack Exchange answer</a> <span class="citation">(halvorsen
-2015)</span>, all credit for this section goes there.</p>
+Math Stack Exchange answer</a> <span class="citation">(<span class="nocase">halvorsen</span> 2015)</span>, all credit for this
+section goes there.</p>
 <p>The general idea is that if we could decorrelate the chi-squared
 variables, then it would be a sum of chi-squared variables, which is a
 known distribution that is easy to work with.</p>
@@ -591,15 +590,14 @@ S W = W^T S S W = W^T D W = \Sigma^{-1}\]</span></p>
 </div>
 <div id="references" class="section level1 unnumbered">
 <h1 class="unnumbered">References</h1>
-<div id="refs" class="references csl-bib-body hanging-indent" entry-spacing="0">
+<div id="refs" class="references csl-bib-body hanging-indent">
 <div id="ref-halvorsen" class="csl-entry">
-halvorsen, kjetil b. 2015. <span>“Sum of Squares of Dependent Gaussian
-Random Variables.”</span> <em>Mathematics Stack Exchange</em>.
-Mathematics Stack Exchange. <a href="https://math.stackexchange.com/q/442916">https://math.stackexchange.com/q/442916</a>.
+<span class="nocase">halvorsen, kjetil b</span>. 2015. <span>“Sum of
+Squares of Dependent Gaussian Random Variables.”</span> In
+<em>Mathematics Stack Exchange</em>. Mathematics Stack Exchange. <a href="https://math.stackexchange.com/q/442916">https://math.stackexchange.com/q/442916</a>.
 </div>
 <div id="ref-mchutchon2" class="csl-entry">
-McHutchon, Andrew. n.d. <span>“Differentiating Gaussian
-Processes.”</span> <a href="https://mlg.eng.cam.ac.uk/pub/pdf/Mch14.pdf">https://mlg.eng.cam.ac.uk/pub/pdf/Mch14.pdf</a>.
+McHutchon, Andrew. n.d. <em>Differentiating Gaussian Processes</em>. <a href="https://mlg.eng.cam.ac.uk/pub/pdf/Mch14.pdf">https://mlg.eng.cam.ac.uk/pub/pdf/Mch14.pdf</a>.
 </div>
 </div>
 </div>

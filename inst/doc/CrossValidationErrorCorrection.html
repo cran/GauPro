@@ -12,7 +12,7 @@
 
 <meta name="author" content="Collin Erickson" />
 
-<meta name="date" content="2025-11-20" />
+<meta name="date" content="2026-12-21" />
 
 <title>Leave-one-out cross-validation and error correction</title>
 
@@ -50,8 +50,9 @@ overflow: visible;
 }
 </style>
 <style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
 pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
 .sourceCode { overflow: visible; }
 code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -341,7 +342,7 @@ code > span.er { color: #a61717; background-color: #e3d2d2; }
 <h1 class="title toc-ignore">Leave-one-out cross-validation and error
 correction</h1>
 <h4 class="author">Collin Erickson</h4>
-<h4 class="date">2025-11-20</h4>
+<h4 class="date">2026-12-21</h4>
 
 
 
@@ -380,12 +381,9 @@ multiplication.</p>
 <span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a>  microbenchmark<span class="sc">::</span><span class="fu">microbenchmark</span>(<span class="fu">solve</span>(m1, b1), m1 <span class="sc">%*%</span> b1)</span>
 <span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a>}</span></code></pre></div>
 <pre><code>## Unit: microseconds
-##           expr      min        lq       mean    median        uq       max
-##  solve(m1, b1) 1181.300 2259.0500 2304.31702 2273.5510 2293.4505 23340.201
-##      m1 %*% b1   32.601   53.8005   51.83108   55.2015   56.9015    78.902
-##  neval
-##    100
-##    100</code></pre>
+##           expr    min      lq     mean median      uq    max neval
+##  solve(m1, b1) 1048.8 1092.30 1193.129 1163.2 1229.50 2552.3   100
+##      m1 %*% b1   26.7   27.85   31.444   30.1   31.85   72.8   100</code></pre>
 <div id="getting-the-inverse-of-a-submatrix" class="section level3">
 <h3>Getting the inverse of a submatrix</h3>
 <p>Suppose we have a matrix <span class="math inline">\(K\)</span> and
@@ -453,12 +451,12 @@ shortcut.</p>
 <span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>  microbenchmark<span class="sc">::</span><span class="fu">microbenchmark</span>(<span class="fu">solve</span>(A), E <span class="sc">+</span> E <span class="sc">%*%</span> b <span class="sc">%*%</span> g <span class="sc">/</span> (<span class="dv">1</span><span class="sc">-</span><span class="fu">sum</span>(g<span class="sc">*</span>b)))</span>
 <span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>}</span></code></pre></div>
 <pre><code>## Unit: microseconds
-##                                expr      min       lq     mean   median
-##                            solve(A) 3228.902 3810.151 5409.147 6423.951
-##  E + E %*% b %*% g/(1 - sum(g * b))   85.000  100.651  168.823  142.401
-##        uq     max neval
-##  6603.451 10137.0   100
-##   224.101   428.7   100</code></pre>
+##                                expr    min     lq     mean  median      uq
+##                            solve(A) 2968.2 3411.1 3579.913 3560.35 3674.20
+##  E + E %*% b %*% g/(1 - sum(g * b))   75.1   88.6  119.176  105.20  130.05
+##     max neval
+##  6285.2   100
+##   474.8   100</code></pre>
 <p>In terms of the covariance matrices already calculated, this is the
 following, where <span class="math inline">\(M_{-i}\)</span> is the
 matrix <span class="math inline">\(M\)</span> with the ith row and
